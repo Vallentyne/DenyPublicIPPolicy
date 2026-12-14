@@ -10,6 +10,24 @@ function Assert-True {
     }
 }
 
+$sourceInitiative = Get-Content (Join-Path $root 'built-in-audit-public-network-access.json') -Raw | ConvertFrom-Json -AsHashtable
+$parameterMetadata = Get-Content (Join-Path $root 'initiative-parameter-metadata.json') -Raw | ConvertFrom-Json -AsHashtable
+$parameterNames = @($sourceInitiative.parameters.Keys) + @($definitions.initiativeParameter)
+Assert-True (-not (Compare-Object @($parameterNames | Sort-Object) @($parameterMetadata.Keys | Sort-Object))) 'Initiative metadata must cover every built-in and custom parameter with no extra keys.'
+$displayNames = @()
+$descriptions = @()
+foreach ($name in $parameterNames) {
+    $metadata = $parameterMetadata[$name]
+    Assert-True (-not (Compare-Object @('description', 'displayName') @($metadata.Keys | Sort-Object))) "Parameter '$name' must override labels and descriptions only."
+    Assert-True (-not [string]::IsNullOrWhiteSpace($metadata.displayName) -and $metadata.displayName -ne 'Effect') "Parameter '$name' needs a service-specific label."
+    Assert-True (-not [string]::IsNullOrWhiteSpace($metadata.description) -and $metadata.description -ne 'Set an effect for this resource type') "Parameter '$name' needs a useful description."
+    $displayNames += $metadata.displayName
+    $descriptions += $metadata.description
+}
+Assert-True (@($displayNames | Sort-Object -Unique).Count -eq $parameterNames.Count) 'Assignment parameter labels must be unique.'
+Assert-True (@($descriptions | Sort-Object -Unique).Count -eq $parameterNames.Count) 'Assignment parameter descriptions must be service-specific.'
+Write-Host "Passed metadata coverage and label checks for $($parameterNames.Count) initiative parameters."
+
 # Fixtures supply resolved alias values, not ARM requests. Azure must still
 # validate aliases, resource modes, and actual deployment enforcement.
 function Test-Condition {

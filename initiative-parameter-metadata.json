@@ -1,0 +1,186 @@
+{
+  "Effect-AppServiceEnvironment": {
+    "displayName": "App Service Environment - public network access",
+    "description": "Choose the policy effect for public network access checks on App Service Environments."
+  },
+  "Effect-AzureMonitorPrivateLinkScopes": {
+    "displayName": "Azure Monitor Private Link Scopes - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Monitor Private Link Scopes."
+  },
+  "Effect-Microsoft.AppConfiguration-configurationStores": {
+    "displayName": "App Configuration - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure App Configuration stores."
+  },
+  "Effect-Microsoft.Attestation-attestationProviders": {
+    "displayName": "Azure Attestation - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Attestation providers."
+  },
+  "Effect-Microsoft.Automation-automationAccounts": {
+    "displayName": "Automation accounts - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Automation accounts."
+  },
+  "Effect-Microsoft.Batch-batchAccounts": {
+    "displayName": "Batch accounts - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Batch accounts."
+  },
+  "Effect-Microsoft.BotService-botServices": {
+    "displayName": "Azure Bot Service - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Bot Service resources."
+  },
+  "Effect-Microsoft.Cache-Redis": {
+    "displayName": "Azure Cache for Redis - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Cache for Redis instances."
+  },
+  "Effect-Microsoft.CognitiveServices-accounts": {
+    "displayName": "[Deprecated] Cognitive Services - public network access",
+    "description": "Legacy Cognitive Services effect parameter retained for compatibility. No policy in this initiative currently references it; its default remains Disabled."
+  },
+  "Effect-Microsoft.Compute-disks": {
+    "displayName": "Managed disks - public network access",
+    "description": "Audit public network access to Azure managed disks, or disable this check. This built-in policy does not support Deny."
+  },
+  "Effect-Microsoft.ContainerRegistry-registries": {
+    "displayName": "Container Registry - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure container registries."
+  },
+  "Effect-Microsoft.DBforMariaDB-servers": {
+    "displayName": "Azure Database for MariaDB - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Database for MariaDB servers."
+  },
+  "Effect-Microsoft.DBforMySQL-flexibleServers": {
+    "displayName": "Azure Database for MySQL Flexible Server - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Database for MySQL flexible servers."
+  },
+  "Effect-Microsoft.DBforMySQL-servers": {
+    "displayName": "Azure Database for MySQL Single Server - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Database for MySQL single servers."
+  },
+  "Effect-Microsoft.DBforPostgreSQL-flexibleServers": {
+    "displayName": "Azure Database for PostgreSQL Flexible Server - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Database for PostgreSQL flexible servers."
+  },
+  "Effect-Microsoft.DBforPostgreSQL-servers": {
+    "displayName": "Azure Database for PostgreSQL Single Server - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Database for PostgreSQL single servers."
+  },
+  "Effect-Microsoft.DataFactory-factories": {
+    "displayName": "Data Factory - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure data factories."
+  },
+  "Effect-Microsoft.Databricks-workspaces": {
+    "displayName": "Azure Databricks - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Databricks workspaces."
+  },
+  "Effect-Microsoft.Devices-IotHubProvisioningService": {
+    "displayName": "IoT Hub Device Provisioning Service - public network access",
+    "description": "Choose the policy effect for public network access checks on IoT Hub Device Provisioning Service instances."
+  },
+  "Effect-Microsoft.Devices-IotHubs": {
+    "displayName": "IoT Hub - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure IoT hubs."
+  },
+  "Effect-Microsoft.DocumentDB-databaseAccounts": {
+    "displayName": "Azure Cosmos DB - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Cosmos DB accounts."
+  },
+  "Effect-Microsoft.EventGrid-domains": {
+    "displayName": "Event Grid domains - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Event Grid domains."
+  },
+  "Effect-Microsoft.EventGrid-topics": {
+    "displayName": "Event Grid topics - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Event Grid topics."
+  },
+  "Effect-Microsoft.HybridCompute-privateLinkScopes": {
+    "displayName": "Azure Arc Private Link Scopes - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Arc-enabled servers' Private Link Scopes."
+  },
+  "Effect-Microsoft.Insights-applicationInsights": {
+    "displayName": "Application Insights - public network access",
+    "description": "Choose the policy effect for public network access checks on Application Insights components."
+  },
+  "Effect-Microsoft.KeyVault-vaults": {
+    "displayName": "Key Vault - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure key vaults."
+  },
+  "Effect-Microsoft.MachineLearningServices-workspaces": {
+    "displayName": "Azure Machine Learning - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Machine Learning workspaces."
+  },
+  "Effect-Microsoft.Media-mediaServices": {
+    "displayName": "[Deprecated] Media Services - public network access",
+    "description": "Legacy Media Services effect parameter retained for compatibility. No policy in this initiative currently references it; its default remains Disabled."
+  },
+  "Effect-Microsoft.OperationalInsights-LogAnalytics": {
+    "displayName": "Log Analytics - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Monitor Log Analytics workspaces."
+  },
+  "Effect-Microsoft.SQL-servers": {
+    "displayName": "Azure SQL servers - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure SQL logical servers."
+  },
+  "Effect-Microsoft.Search-searchServices": {
+    "displayName": "Azure AI Search - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure AI Search services."
+  },
+  "Effect-Microsoft.ServiceBus-namespaces": {
+    "displayName": "Service Bus namespaces - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Service Bus namespaces."
+  },
+  "Effect-Microsoft.SignalRService-SignalR": {
+    "displayName": "Azure SignalR Service - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure SignalR Service instances."
+  },
+  "Effect-Microsoft.SignalRService-webPubSub": {
+    "displayName": "Azure Web PubSub - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Web PubSub services."
+  },
+  "Effect-Microsoft.Storage-storageAccounts": {
+    "displayName": "Storage accounts - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Storage accounts."
+  },
+  "Effect-Microsoft.Synapse-workspaces": {
+    "displayName": "Azure Synapse Analytics - public network access",
+    "description": "Choose the policy effect for public network access checks on Azure Synapse Analytics workspaces."
+  },
+  "Effect-VpnGateway": {
+    "displayName": "VPN gateways - public IP addresses",
+    "description": "Choose the policy effect for VPN gateways with public IP addresses. Deny can block gateways required by an approved VPN architecture."
+  },
+  "Effect-AzureFirewall": {
+    "displayName": "Azure Firewall - public IP addresses",
+    "description": "Choose the policy effect for Azure Firewalls with public IP addresses. Review forced-tunneling and secured virtual hub designs before choosing Deny."
+  },
+  "Effect-ApplicationGateway": {
+    "displayName": "Application Gateway - public frontends",
+    "description": "Choose the policy effect for Application Gateways with public frontend IP configurations."
+  },
+  "Effect-ExternalLoadBalancer": {
+    "displayName": "Load Balancer - public frontends",
+    "description": "Choose the policy effect for Azure Load Balancers with public frontend IP configurations."
+  },
+  "Effect-ApiManagement": {
+    "displayName": "API Management - public network access",
+    "description": "Choose the policy effect for API Management service-level public network access. This check is separate from the External virtual network mode check."
+  },
+  "Effect-NatGateway": {
+    "displayName": "NAT Gateway - public IP associations",
+    "description": "Choose the policy effect for NAT gateways associated with public IPv4 or IPv6 addresses or prefixes. Empty NAT gateways are not targeted."
+  },
+  "Effect-Bastion": {
+    "displayName": "Azure Bastion - public access",
+    "description": "Choose the policy effect for Bastion hosts without private-only mode, including public and Developer deployments. Private-only Bastion is allowed."
+  },
+  "Effect-RouteServer": {
+    "displayName": "Route Server - public IP configurations",
+    "description": "Choose the policy effect for standalone Route Server virtual hubs and public IP configurations on virtual hubs. Virtual WAN-connected parent hubs are not targeted."
+  },
+  "Effect-ApiManagementExternal": {
+    "displayName": "API Management - External virtual network mode",
+    "description": "Choose the policy effect for API Management services using External virtual network mode, independently of their publicNetworkAccess setting."
+  },
+  "Effect-FrontDoor": {
+    "displayName": "Azure Front Door - public endpoints",
+    "description": "Choose the policy effect for Front Door Classic, Standard, Premium, and endpoints on existing profiles, even when origins use Private Link. Other CDN SKUs are not targeted."
+  }
+}
