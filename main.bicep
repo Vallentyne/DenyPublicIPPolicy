@@ -78,6 +78,7 @@ param effectFrontDoor string = 'Deny'
 
 var sourceInitiative = loadJsonContent('./built-in-audit-public-network-access.json')
 var customDefinitions = loadJsonContent('./custom-policy-definitions.json')
+var initiativeParameterMetadata = loadJsonContent('./initiative-parameter-metadata.json')
 
 var effectParameterDefinition = {
   type: 'String'
@@ -92,6 +93,39 @@ var effectParameterDefinition = {
   ]
   defaultValue: 'Audit'
 }
+
+var initiativeParameters = union(sourceInitiative.parameters, {
+  'Effect-VpnGateway': union(effectParameterDefinition, {
+    defaultValue: effectVpnGateways
+  })
+  'Effect-AzureFirewall': union(effectParameterDefinition, {
+    defaultValue: effectAzureFirewalls
+  })
+  'Effect-ApplicationGateway': union(effectParameterDefinition, {
+    defaultValue: effectApplicationGateways
+  })
+  'Effect-ExternalLoadBalancer': union(effectParameterDefinition, {
+    defaultValue: effectExternalLoadBalancers
+  })
+  'Effect-ApiManagement': union(effectParameterDefinition, {
+    defaultValue: effectApiManagement
+  })
+  'Effect-NatGateway': union(effectParameterDefinition, {
+    defaultValue: effectNatGateways
+  })
+  'Effect-Bastion': union(effectParameterDefinition, {
+    defaultValue: effectBastion
+  })
+  'Effect-RouteServer': union(effectParameterDefinition, {
+    defaultValue: effectRouteServer
+  })
+  'Effect-ApiManagementExternal': union(effectParameterDefinition, {
+    defaultValue: effectApiManagementExternal
+  })
+  'Effect-FrontDoor': union(effectParameterDefinition, {
+    defaultValue: effectFrontDoor
+  })
+})
 
 var customPolicyReferences = [for definition in customDefinitions: {
   policyDefinitionReferenceId: definition.referenceId
@@ -120,38 +154,9 @@ resource customInitiative 'Microsoft.Authorization/policySetDefinitions@2023-04-
       sourcePolicySetDefinitionId: sourceInitiative.id
       sourcePolicySetDefinitionVersion: sourceInitiative.metadata.version
     }
-    parameters: union(sourceInitiative.parameters, {
-      'Effect-VpnGateway': union(effectParameterDefinition, {
-        defaultValue: effectVpnGateways
-      })
-      'Effect-AzureFirewall': union(effectParameterDefinition, {
-        defaultValue: effectAzureFirewalls
-      })
-      'Effect-ApplicationGateway': union(effectParameterDefinition, {
-        defaultValue: effectApplicationGateways
-      })
-      'Effect-ExternalLoadBalancer': union(effectParameterDefinition, {
-        defaultValue: effectExternalLoadBalancers
-      })
-      'Effect-ApiManagement': union(effectParameterDefinition, {
-        defaultValue: effectApiManagement
-      })
-      'Effect-NatGateway': union(effectParameterDefinition, {
-        defaultValue: effectNatGateways
-      })
-      'Effect-Bastion': union(effectParameterDefinition, {
-        defaultValue: effectBastion
-      })
-      'Effect-RouteServer': union(effectParameterDefinition, {
-        defaultValue: effectRouteServer
-      })
-      'Effect-ApiManagementExternal': union(effectParameterDefinition, {
-        defaultValue: effectApiManagementExternal
-      })
-      'Effect-FrontDoor': union(effectParameterDefinition, {
-        defaultValue: effectFrontDoor
-      })
-    })
+    parameters: toObject(items(initiativeParameters), parameter => parameter.key, parameter => union(parameter.value, {
+      metadata: union(parameter.value.metadata, initiativeParameterMetadata[parameter.key])
+    }))
     policyDefinitions: concat(sourceInitiative.policyDefinitions, customPolicyReferences)
   }
   dependsOn: [

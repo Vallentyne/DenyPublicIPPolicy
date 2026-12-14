@@ -21,6 +21,8 @@ Policy version **1.1.0** contains **44 references**: the original 34 built-ins a
 
 Each custom policy accepts `Audit`, `Deny`, or `Disabled`. The template and parameter file keep the original five checks at `Audit` and default the five additions (NAT Gateway, Bastion, Route Server, APIM External mode, and Front Door) to **`Deny`**, matching the EPAC assignment. Individual custom policy definitions retain `Audit` defaults when used outside this initiative.
 
+All 46 initiative parameters have service-specific assignment labels and descriptions from `initiative-parameter-metadata.json`, including the inherited built-in parameters. This metadata overlay leaves the built-in snapshot, parameter keys, allowed values, defaults, deprecated flags, and policy behavior unchanged. The two API Management checks and the SignalR/Web PubSub checks have distinct labels; the managed disks description notes that `Deny` is unsupported. Deprecated Cognitive Services and Media Services parameters remain disabled and are not referenced by the current initiative.
+
 ## Important enforcement considerations
 
 - VPN gateways normally require public IP addresses. Use `Deny` only where your approved architecture does not require a public VPN endpoint.
